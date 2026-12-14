@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kue Puloet: Kuliner Khas Tanah Rencong</title>
+  <style>
+    :root {
+      --bg: #f7f3eb;
+      --surface: #fffdf9;
+      --text: #1c1917;
+      --muted: #57534e;
+      --accent: #a62c14;
+      --accent-bg: #fcf0ed;
+      --spice-gold: #85580f;
+      --border: #dfd6c7;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .card {
+      max-width: 520px;
+      margin: 0 auto;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .media-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background-color: #ece4d5;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .media-fallback {
+      display: none;
+      padding: 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .media-frame.is-empty .hero-img {
+      display: none;
+    }
+
+    .media-frame.is-empty .media-fallback {
+      display: block;
+    }
+
+    .content {
+      padding: 22px 20px;
+    }
+
+    .doc-header {
+      border-bottom: 2px solid var(--text);
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+    }
+
+    .origin {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--spice-gold);
+      margin-bottom: 4px;
+    }
+
+    h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.85rem;
+      line-height: 1.2;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 4px;
+      background-color: var(--accent-bg);
+      color: var(--accent);
+      border: 1px solid #ecc6be;
+    }
+
+    .tag.neutral {
+      background-color: #f3efe6;
+      color: #292524;
+      border-color: var(--border);
+    }
+
+    .desc {
+      font-size: 0.96rem;
+      color: var(--text);
+      margin-bottom: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    section {
+      margin-bottom: 22px;
+    }
+
+    section:last-child {
+      margin-bottom: 0;
+    }
+
+    h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.12rem;
+      color: var(--text);
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .variants {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    @media (max-width: 400px) {
+      .variants {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .variant-item {
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px 12px;
+    }
+
+    .variant-item strong {
+      display: block;
+      font-size: 0.92rem;
+      color: var(--accent);
+      margin-bottom: 2px;
+    }
+
+    .variant-item span {
+      display: block;
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .specs {
+      list-style: none;
+    }
+
+    .specs li {
+      padding: 9px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.92rem;
+      display: grid;
+      grid-template-columns: 132px 1fr;
+      gap: 8px;
+    }
+
+    @media (max-width: 400px) {
+      .specs li {
+        grid-template-columns: 1fr;
+        gap: 2px;
+      }
+    }
+
+    .specs li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .specs strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .doc-footer {
+      padding: 12px 20px;
+      background-color: #f2ece1;
+      border-top: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="media-frame" id="mediaFrame">
+      <!-- Pastikan file kue-puloet.webp berada di folder yang sama dengan index.html -->
+      <img
+        src="kue-puloet.webp"
+        alt="Kue Puloet panggang terbungkus daun pisang dengan sebagian daun dibuka memperlihatkan ketan gurih kecokelatan"
+        width="800"
+        height="450"
+        fetchpriority="high"
+        class="hero-img"
+        onerror="document.getElementById('mediaFrame').classList.add('is-empty')"
+      />
+      <div class="media-fallback" role="status">
+        Foto hidangan belum tersedia (letakkan file <code>kue-puloet.webp</code> di folder proyek).
+      </div>
+    </div>
+
+    <div class="content">
+      <header class="doc-header">
+        <p class="origin">Provinsi Aceh &bull; Kudapan Tradisional</p>
+        <h1>Kue Puloet</h1>
+        <div class="tags">
+          <span class="tag">Gurih &amp; Beraroma Bakar</span>
+          <span class="tag neutral">Halal</span>
+          <span class="tag neutral">Ketan Panggang Daun Pisang</span>
+        </div>
+      </header>
+
+      <div class="desc">
+        <p>
+          Kue Puloet (dalam bahasa Aceh berarti ketan) adalah kudapan tradisional berbahan dasar beras ketan yang dimasak dengan santan dan rempah aromatik, dibungkus daun pisang, lalu dipanggang di atas bara api hingga permukaannya harum dan sedikit garing.
+        </p>
+        <p>
+          Proses pemanggangan langsung di atas bara atau arang membuat lemak santan pada ketan meresap sempurna sekaligus menyerap aroma asap dari daun pisang yang terbakar ringan. Bagian luar ketan menjadi padat dan sedikit renyah kecokelatan, sementara bagian dalamnya tetap pulen, lembut, dan gurih.
+        </p>
+        <p>
+          Di Aceh, Kue Puloet biasa dijual di pasar tradisional maupun kedai kopi sebagai teman minum kopi di pagi dan sore hari. Hidangan ini dapat disantap langsung karena sudah bercita rasa gurih santan, atau dipadukan dengan saus manis dan buah durian saat musimnya tiba.
+        </p>
+      </div>
+
+      <section aria-labelledby="heading-varian">
+        <h2 id="heading-varian">Varian Penyajian</h2>
+        <div class="variants">
+          <div class="variant-item">
+            <strong>Puloet Original</strong>
+            <span>Ketan santan gurih tanpa isian yang dipanggang polos dan disantap langsung.</span>
+          </div>
+          <div class="variant-item">
+            <strong>Puloet Boh Drien</strong>
+            <span>Disajikan bersama daging buah durian segar atau saus kuah durian (kuah tuhe).</span>
+          </div>
+          <div class="variant-item">
+            <strong>Puloet Panggang Isi</strong>
+            <span>Diisi adonan manis kelapa parut gula merah (inti) atau selai srikaya di bagian tengah.</span>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="heading-komposisi">
+        <h2 id="heading-komposisi">Komposisi &amp; Ciri Khas</h2>
+        <ul class="specs">
+          <li>
+            <strong>Bahan Utama</strong>
+            <span>Beras ketan putih (atau ketan hitam), santan kelapa kental, garam, dan daun pandan.</span>
+          </li>
+          <li>
+            <strong>Pembungkus</strong>
+            <span>Daun pisang batu atau daun pisang kepok yang dilayukan agar lentur dan tidak mudah sobek saat dibakar.</span>
+          </li>
+          <li>
+            <strong>Teknik Masak</strong>
+            <span>Ketan dikukus setengah matang bersama santan berbumbu, dibentuk lonjong, dibungkus daun pisang, lalu dipanggang di atas bara api.</span>
+          </li>
+          <li>
+            <strong>Pasangan Saji</strong>
+            <span>Kopi saring Aceh, kopi Sanger, teh tarik, atau cocolan daging durian dan kelapa parut.</span>
+          </li>
+        </ul>
+      </section>
+    </div>
+
+    <footer class="doc-footer">
+      Kartu Informasi Kuliner Nusantara &bull; Provinsi Aceh
+    </footer>
+  </main>
+</body>
+</html>
